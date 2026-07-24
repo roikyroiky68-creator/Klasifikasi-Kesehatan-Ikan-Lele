@@ -1,0 +1,267 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box; 
+}
+
+body {
+    background: black; /* Warna latar belakang abu-biru yang lembut */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px; /* <--- Ubah dari 500px menjadi 900px agar muat 3 kolom */
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    padding: 40px 30px;
+    text-align: center;
+}
+/* Memposisikan area upload di tengah */
+.upload-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Mengatur jarak dan bentuk form upload */
+.input-area {
+    width: 100%;
+    max-width: 280px; /* Ukuran kotak upload */
+}
+
+/* Garis pemisah antara area upload dan contoh */
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 30px 0;
+}
+
+/* Judul untuk area contoh */
+.header-contoh h3 {
+    color: black;
+    margin-bottom: 20px;
+}
+
+/* Memposisikan contoh gambar berjajar ke samping di bawah */
+.examples-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Agar kotak turun ke bawah jika layar HP/kecil */
+    margin-top: 20px;
+}
+/* Pastikan kotak contoh menyembunyikan gambar yang meluap dan memiliki transisi dasar */
+/* .example-box {
+    flex: 1;
+    min-width: 210px;
+    max-width: 280px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    overflow: hidden; 
+    transition: all 0.3s ease-in-out; /* Animasi untuk kotak secara keseluruhan */
+    /* cursor: pointer; */
+/* }  */
+.example-box {
+    flex: 1;
+    min-width: 350px; /* Ubah dari 210px agar lebih lebar */
+    max-width: 500px; /* Ubah dari 280px agar bisa merentang lebih luas */
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    overflow: hidden; 
+    transition: all 0.3s ease-in-out; 
+    cursor: pointer; 
+}
+/* Transisi awal untuk gambar dan teks agar pergerakannya halus */
+.example-box img,
+.example-box h4,
+.example-box p {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Pengaturan bentuk gambar awal */
+/* .example-box img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+} */
+.example-box img {
+    width: 100%;
+    height: 250px; /* Ubah dari 150px agar seimbang dengan lebarnya */
+    object-fit: cover; /* Memastikan gambar tidak mendistorsi (gepeng) */
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease-in-out;
+}
+.example-box:hover {
+    transform: scale(1.05) translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+    background-color: #ffffff; /* Latar kotak menjadi putih bersih agar 'pop out' */
+    border-color: black; 
+}
+
+/* 2. Gambar membesar (Zoom) */
+.example-box:hover img {
+    transform: scale(1.1); 
+}
+
+/* 3. Judul (Lele Sakit/Sehat) sedikit membesar dan warnanya jadi lebih gelap/tegas */
+.example-box:hover h4 {
+    transform: scale(1.05);
+    color: #1e3a8a; /* Warna biru tua yang lebih tajam */
+}
+
+/* 4. Teks Penjelasan sedikit membesar dan warnanya jadi lebih jelas dibaca */
+.example-box:hover ul {
+    transform: scale(1.02);
+    color: #1e293b; /* Warna abu-abu kehitaman yang tegas */
+}
+
+.header h2 {
+    color: black;
+    margin-bottom: 8px;
+    font-size: 24px;
+    padding-top: 60px;
+}
+
+.header p {
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Area Input & Form */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.image-box { 
+    width: 100%;
+    max-width: 500px;
+    height: 280px;
+    border: 2px dashed #4299e1;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #4299e1;
+    position: relative;
+    overflow: hidden;
+    background: #ebf8ff;
+    transition: all 0.3s ease;
+}
+
+.image-box:hover {
+    background: #e2e8f0;
+    border-color: black;
+}
+
+.image-box input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    z-index: 1;
+    position: absolute;
+}
+
+/* Area Hasil */
+.result-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.image-result-box {
+    width: 100%;
+    max-width: 280px;
+    height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.image-result-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-box {
+    width: 100%;
+    background: #c6f6d5;
+    color: #22543d;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid #9ae6b4;
+    font-size: 16px;
+}
+
+/* Tombol */
+.btn {
+    width: 100%;
+    max-width: 280px;
+    height: 48px;
+    margin-top: 25px; /* <--- Tambahkan baris ini untuk memberi jarak */
+    background: black;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    background: black;
+}
+
+.btn-secondary {
+    background: #a0aec0;
+}
+
+.btn-secondary:hover {
+    background: #030303;
+}
+.content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}

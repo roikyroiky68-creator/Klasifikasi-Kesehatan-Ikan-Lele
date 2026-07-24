@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Penyakit Ikan Lele</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- <div class="container">
+     
+        <div class="header">
+            <h2>Sistem Deteksi Penyakit Ikan Lele</h2>
+            <p>Unggah citra ikan lele untuk memulai klasifikasi</p>
+        </div>
+   <div class="content-wrapper">
+             <div class="example-box">
+                <img src="1.jpg" alt="Contoh Lele Sakit">
+                <h4>Lele Sakit</h4>
+                <p>Contoh ciri-ciri lele yang terinfeksi penyakit.</p>
+            </div>
+            <div class="example-box">
+                <img src="1.jpg" alt="Contoh Lele Sakit">
+                <h4>Lele Sakit</h4>
+                <p>Contoh ciri-ciri lele yang terinfeksi penyakit.</p>
+            </div>
+                        <div class="example-box">
+                <img src="2.jpg" alt="Contoh Lele Sehat">
+                <h4>Lele Sehat</h4>
+                <p>Ciri-ciri Lele Sehat/Higienis:
+                <p>Fisik: Tubuh licin, tidak berwarna kuning, dan kulit bersih.</p>
+                <p>Perilaku: Agresif, lincah, dan berenang berputar-putar saat diberi makan.</p>
+                <p>Budidaya: Dipelihara di air bersih/sistem bioflok, diberi makan pelet berkualitas, bukan limbah, dan dibesarkan tanpa antibiotik berlebih.</p>
+            </div>
+            <div class="input-area">
+                <form action="klasifikasi.php" method="POST" enctype="multipart/form-data" class="upload-form">
+                    <div class="image-box">
+                        <p id="upload-text">Upload gambar disini</p>
+                        <input type="file" name="gambar" accept="image/*" onchange="previewImage(event)" required>
+                        <img id="preview" alt="Preview Gambar">
+                    </div>
+                    <button type="submit" name="klasifikasi" class="btn">
+                        Mulai Klasifikasi
+                    </button>
+                </form>
+            </div>
+        </div> </div> -->
+    <div class="container">
+        <div class="header">
+            <h2>Sistem Deteksi Kesehatan Ikan Lele</h2>
+            <p>Unggah citra ikan lele untuk memulai klasifikasi</p>
+        </div>
+         <div class="header-contoh">
+            <h3>Contoh Citra Ikan Lele</h3>
+        </div>
+        
+        <div class="examples-section">
+            
+            <div class="example-box">
+                <img src="{{ url_for('static', filename='bintikputih.jpg') }}" alt="Lele tidak sehat">
+                <h4>Lele Tidak Sehat</h4>
+                <ul>
+                    <li><b>Warna dan Permukaan Kulit</b>: Tubuh terlihat kusam, gelap, atau pucat, bukan hitam mengkilap.</li>
+                    <li><b>Bercak dan Luka</b>:  Terdapat bintik-bintik putih (white spot) di seluruh tubuh, bercak merah (pendarahan) pada kulit, perut, atau pangkal sirip.</li>
+                    <li><b>Kondisi Kulit dan Lendir</b>: Kulit kesat (kehilangan lendir alami), kulit terkelupas, atau lendir terlalu berlebihan.</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <img src="{{ url_for('static', filename='2.jpg') }}" alt="Lele Sehat">
+                <h4>Lele Sehat</h4>
+                <ul>
+                    <li><b>Gerakan Gesit dan Agresif</b>: Lele yang sehat sangat lincah, aktif berenang, dan tidak menggantung di permukaan air. Mereka juga responsif (agresif) saat diberi pakan.</li>
+                    <li><b>Warna Kulit Mengkilap</b>:  Tubuh lele sehat berwarna cerah/mengkilap, tidak pucat, dan tidak berlendir berlebihan.</li>
+                    <li><b>Fisik Proporsional dan Mulus</b>:  Tubuh tidak cacat, tidak ada luka (borok), dan bentuknya proporsional (panjang dan bulat memanjang).</li>
+                </ul>
+                    
+            </div>
+        </div>
+ <hr class="section-divider">
+        
+        <div class="upload-section">
+    <div class="input-area">
+    <form action="/predict" method="POST" enctype="multipart/form-data" class="upload-form">
+        <div class="image-box">
+            <p id="upload-text">Upload gambar disini</p>
+            
+            <!-- UBAH BAGIAN INI: Gunakan name="gambar" -->
+            <input type="file" name="gambar" accept="image/*" onchange="previewImage(event)" required 
+                   oninvalid="this.setCustomValidity('Silahkan pilih gambar terlebih dahulu')" 
+                   oninput="setCustomValidity('')">
+                   
+            <img id="preview" alt="Preview Gambar">
+        </div>
+        <button type="submit" name="klasifikasi" class="btn">
+            Mulai Klasifikasi
+        </button>
+    </form>
+</div>
+</div>
+    </div>
+    <script>
+        function previewImage(event){
+            const preview = document.getElementById('preview');
+            const text = document.getElementById('upload-text');
+            
+            // Menampilkan preview gambar yang dipilih
+            preview.src = URL.createObjectURL(event.target.files[0]);
+            preview.style.display = "block";
+            
+            // Menyembunyikan teks panduan
+            text.style.display = "none";
+        }
+    </script>
+</body>
+</html>

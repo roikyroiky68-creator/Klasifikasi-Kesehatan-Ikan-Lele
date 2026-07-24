@@ -1,0 +1,155 @@
+<!-- <?php
+$hasil = "";
+$gambarPath = "";
+
+// Mengecek apakah form sudah disubmit
+if (isset($_POST['klasifikasi'])){
+    if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] == 0){
+        $folderTujuan = "upload/";
+        
+        // Buat folder jika belum ada
+        if (!is_dir($folderTujuan)){
+            mkdir($folderTujuan);
+        }
+        
+        $namaFile = time() . "_" . basename($_FILES['gambar']['name']);
+        $tmpFile  = $_FILES['gambar']['tmp_name'];
+        $targetPath = $folderTujuan . $namaFile;
+
+        // Pindahkan file ke folder tujuan
+        if(move_uploaded_file($tmpFile, $targetPath)){
+            $gambarPath = $targetPath;
+
+            // KODE BARU: MENGHUBUNGKAN PHP KE API FLASK (PYTHON)
+            
+            // URL server Flask
+            $urlAPI = "http://127.0.0.1:5000/predict";
+            
+            // Siapkan file gambar untuk dikirim ke Flask
+            $cfile = new CURLFile(realpath($gambarPath), mime_content_type($gambarPath), basename($gambarPath));
+            $postData = array('file' => $cfile);
+            
+            // Lakukan panggilan cURL ke Flask
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $urlAPI);
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 30); // Batas waktu tunggu 30 detik
+            
+            $response = curl_exec($ch);
+            $http_status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            
+            // Proses balasan dari Flask
+            if ($response && $http_status == 200) {
+                // Ubah balasan JSON dari Python menjadi array PHP
+                $resultData = json_decode($response, true);
+                
+                if (isset($resultData['error'])) {
+                    $hasil = "<span style='color:red;'><b>Error dari AI:</b> " . $resultData['error'] . "</span>";
+                } else {
+                    $kelas = $resultData['prediction'];
+                    $akurasi = number_format($resultData['confidence'] * 100, 2);
+                    
+                    // Tampilkan hasil
+                    $hasil = "Gambar diklasifikasi sebagai: <b>" . $kelas . "</b><br>";
+                    $hasil .= "Tingkat Keyakinan (Akurasi): <b>" . $akurasi . "%</b>";
+                }
+            } else {
+                $hasil = "<span style='color:red;'><b>Gagal terhubung ke mesin AI.</b><br>Pastikan Anda sudah menjalankan 'python app.py' di Command Prompt.</span>";
+            }
+            
+        } else {
+            $hasil = "Gagal memproses gambar saat di-upload.";
+        }
+    } else {
+        $hasil = "Silakan pilih gambar terlebih dahulu.";
+    }
+} else {
+    // Redirect ke home jika halaman ini diakses langsung tanpa upload
+    header("Location: home.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Klasifikasi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tambahan style kecil untuk memperindah hasil teks */
+        .result-box p {
+            line-height: 1.6;
+            margin: 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Hasil Klasifikasi</h2>
+        </div>
+        
+        <div class="result-area">
+            <?php if ($gambarPath != "") : ?>
+                <div class="image-result-box">
+                    <img src="<?= $gambarPath ?>" alt="Gambar yang diklasifikasi">
+                </div>
+            <?php endif; ?>
+
+            <div class="result-box">
+                <p><?= $hasil ?></p>
+            </div>
+
+            <a href="home.html" class="btn btn-secondary">Klasifikasi Gambar Lain</a>
+        </div>
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Klasifikasi</title>
+    <!-- Pemanggilan CSS khas Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .result-box p {
+            line-height: 1.6;
+            margin: 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Hasil Klasifikasi</h2>
+        </div>
+        
+        <div class="result-area">
+            {% if gambar_path %}
+                <div class="image-result-box">
+                    <!-- Menampilkan gambar yang diunggah -->
+                    <img src="{{ gambar_path }}" alt="Gambar yang diklasifikasi" style="max-width: 100%; height: auto;">
+                </div>
+            {% endif %}
+
+            <div class="result-box">
+                <!-- Menampilkan hasil klasifikasi dari Flask -->
+                <p>Gambar diklasifikasi sebagai: <b>{{ kelas }}</b></p>
+                <p>Tingkat Keyakinan (Akurasi): <b>{{ akurasi }}%</b></p>
+            </div>
+
+            <!-- Tombol kembali ke halaman utama -->
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Klasifikasi Gambar Lain</a>
+        </div>
+    </div>
+</body>
+</html>
